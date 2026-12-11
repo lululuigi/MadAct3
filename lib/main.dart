@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/dish_grid_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const KapampanganDishesApp());
@@ -15,10 +16,9 @@ class KapampanganDishesApp extends StatelessWidget {
     return MaterialApp(
       title: 'Kapampangan Dishes',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF9C3D22)),
-      ),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
       home: const DishGridScreen(),
     );
   }

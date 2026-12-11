@@ -19,7 +19,14 @@ class DishGridScreen extends StatelessWidget {
     final double tileHeight = 310 + (textScale - 1) * 150;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kapampangan Dishes')),
+      appBar: AppBar(
+        // A short title fits on narrow phones even at 2.0 text scale.
+        title: const Text(
+          'Kapampangan',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: SafeArea(
         child: GridView.builder(
           padding: const EdgeInsets.all(16),

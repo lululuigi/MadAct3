@@ -6,7 +6,7 @@ void main() {
   testWidgets('renders the dish grid', (WidgetTester tester) async {
     await tester.pumpWidget(const KapampanganDishesApp());
 
-    expect(find.text('Kapampangan Dishes'), findsOneWidget);
+    expect(find.text('Kapampangan'), findsOneWidget);
     expect(find.text('Tocino'), findsOneWidget);
     expect(find.byType(GridView), findsOneWidget);
   });

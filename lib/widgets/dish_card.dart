@@ -22,25 +22,22 @@ class DishCard extends StatelessWidget {
     final ColorScheme colors = theme.colorScheme;
 
     return Card(
-      // The grid controls spacing, so the card itself should not add margin.
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Container(
-              width: 48,
-              height: 48,
+              width: 52,
+              height: 52,
               decoration: BoxDecoration(
                 color: colors.primaryContainer,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(
                 item.icon,
                 color: colors.onPrimaryContainer,
-                size: 28,
+                size: 30,
               ),
             ),
             const SizedBox(height: 12),
@@ -48,11 +45,14 @@ class DishCard extends StatelessWidget {
               item.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.titleLarge,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.15,
+              ),
             ),
-            const SizedBox(height: 6),
-            // Expanded lets the description shrink instead of overflowing when
-            // the grid tile is short or the user has large text enabled.
+            const SizedBox(height: 8),
+            // Expanded lets the description shrink and ellipsize instead of
+            // overflowing when the tile is short or text is scaled up.
             Expanded(
               child: Text(
                 item.description,
@@ -60,6 +60,7 @@ class DishCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
+                  height: 1.4,
                 ),
               ),
             ),

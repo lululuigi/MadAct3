@@ -19,14 +19,32 @@ class ItemDetailsDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final ColorScheme colors = theme.colorScheme;
 
     return AlertDialog(
       // Scrollable content prevents a vertical overflow when text is large or
       // the screen is short.
       scrollable: true,
-      icon: Icon(item.icon, size: 40, color: theme.colorScheme.primary),
-      title: Text(item.title, textAlign: TextAlign.center),
-      content: Text(item.description, style: theme.textTheme.bodyLarge),
+      icon: Container(
+        width: 56,
+        height: 56,
+        decoration: BoxDecoration(
+          color: colors.primaryContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Icon(item.icon, color: colors.onPrimaryContainer, size: 32),
+      ),
+      title: Text(
+        item.title,
+        textAlign: TextAlign.center,
+        style: theme.textTheme.headlineSmall?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      content: Text(
+        item.description,
+        style: theme.textTheme.bodyLarge?.copyWith(height: 1.45),
+      ),
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
