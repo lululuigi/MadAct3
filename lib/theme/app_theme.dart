@@ -18,7 +18,13 @@ abstract final class AppTheme {
       seedColor: _seedColor,
       brightness: brightness,
     );
-    final ThemeData base = ThemeData(useMaterial3: true, colorScheme: colors);
+    final ThemeData base = ThemeData(
+      useMaterial3: true,
+      colorScheme: colors,
+      // Keep every tappable control at the 48dp guidance minimum on all
+      // platforms, not just mobile.
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+    );
 
     return base.copyWith(
       scaffoldBackgroundColor: colors.surface,
@@ -52,6 +58,12 @@ abstract final class AppTheme {
           textStyle: base.textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.w600,
           ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(64, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         ),
       ),
       dialogTheme: DialogThemeData(

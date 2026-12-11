@@ -26,6 +26,13 @@ class DishGridScreen extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
+        actions: <Widget>[
+          IconButton(
+            onPressed: () => _showAbout(context),
+            tooltip: 'About this app',
+            icon: const Icon(Icons.info_outline),
+          ),
+        ],
       ),
       body: SafeArea(
         child: GridView.builder(
@@ -49,6 +56,44 @@ class DishGridScreen extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+
+  void _showAbout(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (BuildContext context) => const _AboutDialog(),
+    );
+  }
+}
+
+/// Small informational dialog opened from the app bar.
+class _AboutDialog extends StatelessWidget {
+  const _AboutDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+
+    return AlertDialog(
+      scrollable: true,
+      icon: Icon(
+        Icons.restaurant_menu,
+        color: theme.colorScheme.primary,
+        size: 40,
+      ),
+      title: const Text('Kapampangan Dishes'),
+      content: Text(
+        'A collection of seven Kapampangan dishes presented in a responsive '
+        'card grid. Everything is bundled with the app and works offline.',
+        style: theme.textTheme.bodyLarge,
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Close'),
+        ),
+      ],
     );
   }
 }
