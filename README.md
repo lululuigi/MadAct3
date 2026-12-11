@@ -137,17 +137,6 @@ device or emulator. Suggested checks: switch between light and dark mode, set
 the system font scale to 200%, rotate the device, activate every card button,
 confirm the dialog scrolls, and test with TalkBack or VoiceOver.
 
-### Manual checklist
-
-| Device or emulator | Screen size | Orientation | Result |
-| --- | --- | --- | --- |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-
 ## Credits
 
 - Flutter framework: https://flutter.dev
