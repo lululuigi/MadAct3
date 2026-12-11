@@ -10,4 +10,22 @@ void main() {
     expect(find.text('Tocino'), findsOneWidget);
     expect(find.byType(GridView), findsOneWidget);
   });
+
+  testWidgets('card action opens the item details', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const KapampanganDishesApp());
+
+    await tester.tap(find.widgetWithText(FilledButton, 'View details').first);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Tocino'),
+      ),
+      findsOneWidget,
+    );
+  });
 }

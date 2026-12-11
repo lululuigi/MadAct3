@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/sample_items.dart';
 import '../models/item.dart';
 import '../widgets/dish_card.dart';
+import '../widgets/item_details_dialog.dart';
 
 /// Displays the sample dishes in a responsive, scrollable grid.
 class DishGridScreen extends StatelessWidget {
@@ -34,7 +35,10 @@ class DishGridScreen extends StatelessWidget {
           itemCount: sampleItems.length,
           itemBuilder: (BuildContext context, int index) {
             final Item item = sampleItems[index];
-            return DishCard(item: item, onActionPressed: () {});
+            return DishCard(
+              item: item,
+              onActionPressed: () => ItemDetailsDialog.show(context, item),
+            );
           },
         ),
       ),
